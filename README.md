@@ -1,15 +1,15 @@
-# 🎨 ImageOptimizer
+# 📋 FormReady
 
-A professional **Smart Image Resizer & Compressor** built with Streamlit for students and professionals to easily prepare images for online forms, portals, and websites.
+**Get your images form-ready in seconds** — A professional image optimizer for online forms, portals, and applications.
 
 ## ✨ Features
 
-- **📐 Pixel-Perfect Resizing**: Resize images by exact dimensions with optional aspect ratio preservation
-- **📦 Smart Compression**: Target specific file sizes (KB) using binary search optimization
-- **🔒 Privacy-First**: Automatically strips EXIF metadata (GPS, camera info, timestamps)
-- **💾 Multi-Format Support**: Export to JPEG, PNG, or WebP
-- **🚀 Production-Ready**: Memory-optimized for Streamlit Cloud Free Tier
-- **🎯 Clean UI**: Modern, minimalist interface inspired by Stripe and Apple design
+- **📦 Smart Compression**: Reduce file size to meet upload limits
+- **📈 Size Expansion**: Increase file size to meet minimum requirements
+- **📐 Pixel-Perfect Resizing**: Resize with optional aspect ratio preservation
+- **🔒 Privacy-First**: Automatically strips EXIF metadata (GPS, camera info)
+- **💾 Multi-Format**: Export to JPEG, PNG, or WebP
+- **📱 Mobile-Friendly**: Works great on phones, tablets, and desktops
 
 ## 🛡️ Production Safeguards
 
@@ -208,4 +208,4 @@ MIT License - Feel free to use for personal or commercial projects!
 
 ---
 
-**Built with ❤️ using Streamlit | Privacy-first: All processing happens locally**
+**📋 FormReady** — Get your images form-ready in seconds | Privacy-first • Fast • Free
