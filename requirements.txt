@@ -1,2 +1,15 @@
-streamlit>=1.28.0
-Pillow>=10.0.0
+# FormReady - No Dependencies Required!
+# https://formready.in
+#
+# This is a static web application with 100% client-side processing.
+# No Python backend is needed for the core functionality.
+#
+# The files below are only needed if you want to:
+# 1. Run a local development server
+# 2. Add server-side processing in the future
+#
+# For simple local testing, just open frontend/index.html in a browser!
+
+# Optional: For local development server
+# pip install http-server
+# Then run: python -m http.server 8000 --directory frontend

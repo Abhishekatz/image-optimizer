@@ -1,0 +1,29 @@
+# FormReady - Local Development with Docker
+# https://formready.in
+#
+# Usage:
+#   docker-compose up --build    # Start development server
+#   docker-compose down          # Stop server
+
+version: '3.8'
+
+services:
+  formready:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8080"
+    volumes:
+      # Mount source code for hot reload during development
+      - ./backend:/app/backend:ro
+      - ./frontend:/app/frontend:ro
+    environment:
+      - FORMREADY_DEBUG=true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

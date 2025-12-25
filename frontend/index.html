@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormReady | Image Optimizer - formready.in</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="FormReady - Get your images form-ready in seconds. Resize, compress, and optimize images for government forms, job applications, and online portals.">
+    <meta name="keywords"
+        content="image resizer, image compressor, passport photo, form photo, formready, photo optimizer">
+    <meta name="author" content="FormReady">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="FormReady - Image Optimizer">
+    <meta property="og:description" content="Resize and compress images for any online form">
+    <meta property="og:url" content="https://formready.in">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://formready.in/assets/og-image.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">📋</span>
+                <span class="logo-text">FormReady</span>
+            </div>
+            <p class="tagline">Get your images form-ready in seconds</p>
+        </div>
+    </header>
+
+    <!-- Main App -->
+    <main class="main">
+        <div class="container">
+            <!-- How to Use (Collapsible) -->
+            <details class="info-card">
+                <summary class="info-header">
+                    <span>ℹ️ How to use</span>
+                    <span class="chevron">▼</span>
+                </summary>
+                <div class="info-content">
+                    <p><strong>3 Simple Steps:</strong></p>
+                    <ol>
+                        <li>📤 Upload image (max 10MB)</li>
+                        <li>⚙️ Choose mode & settings</li>
+                        <li>✨ Process & download</li>
+                    </ol>
+                    <table class="modes-table">
+                        <thead>
+                            <tr>
+                                <th>Mode</th>
+                                <th>Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>📦 Compress</td>
+                                <td>Reduce size for upload limits</td>
+                            </tr>
+                            <tr>
+                                <td>📈 Expand</td>
+                                <td>Meet minimum size requirements</td>
+                            </tr>
+                            <tr>
+                                <td>📐 Resize</td>
+                                <td>Change dimensions</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+
+            <!-- App Container -->
+            <div class="app-container">
+                <!-- Settings Panel (Left/Top on mobile) -->
+                <aside class="settings-panel" id="settings-panel">
+                    <h2 class="panel-title">⚙️ Settings</h2>
+
+                    <!-- Mode Selection -->
+                    <div class="form-group">
+                        <label for="mode-select">Processing Mode</label>
+                        <select id="mode-select" class="select-input">
+                            <option value="compress">📦 Compress (Reduce Size)</option>
+                            <option value="expand">📈 Expand (Increase Size)</option>
+                            <option value="resize">📐 Resize (px/cm/in)</option>
+                            <option value="both">🔄 Resize + Compress</option>
+                        </select>
+                    </div>
+
+                    <!-- Resize Settings (conditional) -->
+                    <div id="resize-settings" class="settings-section hidden">
+                        <h3 class="section-title">📐 Resize Settings</h3>
+
+                        <div class="form-group">
+                            <label>Unit</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="unit" value="pixels" checked>
+                                    <span>Pixels</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="unit" value="cm">
+                                    <span>CM</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="unit" value="inches">
+                                    <span>Inches</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="dpi-group" class="form-group hidden">
+                            <label for="dpi-input">DPI (Resolution)</label>
+                            <input type="number" id="dpi-input" class="number-input" value="300" min="72" max="600">
+                            <span class="input-hint">💡 72=web, 150=draft, 300=print</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="maintain-aspect" checked>
+                                <span>Maintain Aspect Ratio</span>
+                            </label>
+                        </div>
+
+                        <div class="dimension-inputs">
+                            <div class="form-group">
+                                <label for="width-input">Width</label>
+                                <input type="number" id="width-input" class="number-input" value="800" min="1"
+                                    max="10000">
+                            </div>
+                            <div class="form-group">
+                                <label for="height-input">Height</label>
+                                <input type="number" id="height-input" class="number-input" value="600" min="1"
+                                    max="10000">
+                            </div>
+                        </div>
+                        <p id="pixel-equivalent" class="input-hint"></p>
+                    </div>
+
+                    <!-- Compression Settings (conditional) -->
+                    <div id="compress-settings" class="settings-section">
+                        <h3 class="section-title">📦 Compression Settings</h3>
+                        <div class="form-group">
+                            <label for="target-size">Target File Size: <span id="target-size-value">100</span>
+                                KB</label>
+                            <input type="range" id="target-size" class="range-input" min="10" max="5000" value="100"
+                                step="10">
+                            <span class="input-hint">Target MAXIMUM file size</span>
+                        </div>
+                    </div>
+
+                    <!-- Expand Settings (conditional) -->
+                    <div id="expand-settings" class="settings-section hidden">
+                        <h3 class="section-title">📈 Expand Settings</h3>
+                        <div class="info-box">💡 Some forms require a minimum file size. This increases your image size.
+                        </div>
+
+                        <div class="form-group">
+                            <label>Size Unit</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="expand-unit" value="kb" checked>
+                                    <span>KB</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="expand-unit" value="mb">
+                                    <span>MB</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expand-size">Minimum Size: <span id="expand-size-value">200</span> KB</label>
+                            <input type="range" id="expand-size" class="range-input" min="50" max="5000" value="200"
+                                step="50">
+                        </div>
+                    </div>
+
+                    <!-- Output Format -->
+                    <div class="settings-section">
+                        <h3 class="section-title">💾 Output Format</h3>
+                        <div class="form-group">
+                            <select id="format-select" class="select-input">
+                                <option value="JPEG">JPEG - Best for photos</option>
+                                <option value="PNG">PNG - Best for expanding</option>
+                                <option value="WEBP">WEBP - Modern format</option>
+                            </select>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Content Area -->
+                <section class="content-area">
+                    <!-- Upload Section -->
+                    <div id="upload-section" class="upload-section">
+                        <h2 class="section-title">📤 Upload Image</h2>
+                        <div class="upload-zone" id="upload-zone">
+                            <input type="file" id="file-input" accept="image/png,image/jpeg,image/jpg,image/webp"
+                                hidden>
+                            <div class="upload-content">
+                                <div class="upload-icon">📁</div>
+                                <p class="upload-text">Drag & drop or <span class="upload-link">browse</span></p>
+                                <p class="upload-hint">PNG, JPG, JPEG, WEBP (max 10MB)</p>
+                            </div>
+                        </div>
+                        <div id="file-info" class="file-info hidden"></div>
+                    </div>
+
+                    <!-- Process Button -->
+                    <div id="process-section" class="process-section hidden">
+                        <button id="process-btn" class="btn btn-primary btn-large">
+                            <span class="btn-text">✨ Process Image</span>
+                            <span class="btn-loader hidden"></span>
+                        </button>
+                    </div>
+
+                    <!-- Preview Section -->
+                    <div id="preview-section" class="preview-section hidden">
+                        <h2 class="section-title">🔍 Before vs After</h2>
+                        <div class="preview-grid">
+                            <div class="preview-card">
+                                <h3>Original</h3>
+                                <div class="preview-image-container">
+                                    <img id="original-preview" src="" alt="Original image">
+                                </div>
+                                <div id="original-info" class="image-info"></div>
+                            </div>
+                            <div class="preview-card">
+                                <h3>Optimized</h3>
+                                <div class="preview-image-container">
+                                    <img id="processed-preview" src="" alt="Processed image">
+                                </div>
+                                <div id="processed-info" class="image-info"></div>
+                                <div id="size-change" class="size-change"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Download Section -->
+                    <div id="download-section" class="download-section hidden">
+                        <button id="download-btn" class="btn btn-success btn-large">
+                            <span>⬇️ Download</span>
+                            <span id="download-filename"></span>
+                        </button>
+                        <p id="download-size" class="download-size"></p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <!-- Trust Bar -->
+            <div class="trust-bar">
+                <div class="trust-item">
+                    <span class="trust-icon">🔒</span>
+                    <div class="trust-text">
+                        <strong>100% Private</strong>
+                        <span>Images never leave your device</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">⚡</span>
+                    <div class="trust-text">
+                        <strong>Instant Processing</strong>
+                        <span>No upload, no waiting</span>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">🆓</span>
+                    <div class="trust-text">
+                        <strong>Free Forever</strong>
+                        <span>No signup required</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-brand">
+                    <span>📋</span>
+                    <span class="brand-text">FormReady</span>
+                </div>
+                <div class="footer-links">
+                    <span class="footer-tagline">Get your images form-ready in seconds</span>
+                </div>
+                <div class="footer-copyright">
+                    © <span id="current-year"></span>
+                    <a href="https://formready.in" class="footer-link">formready.in</a>
+                    <span class="footer-divider">•</span>
+                    <span class="made-in">Made with ❤️ in India</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
